@@ -817,7 +817,7 @@ canvas.addEventListener('mouseup', e => {
             if (exists !== -1) {
                 edges.splice(exists, 1);
             } else {
-                edges.push({ source: activeNodeId, target: target.id, sourceType: 'none', targetType: 'arrow' });
+                edges.push({ source: activeNodeId, target: target.id, sourceType: 'none', targetType: 'none' });
             }
         }
     }
