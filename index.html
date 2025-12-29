@@ -329,6 +329,57 @@ function getEdgeControlPoints(e) {
 }
 
 /**
+ * Deletion Helper
+ */
+function tryDeleteAt(worldPos) {
+    // 1. Nodes
+    const nIdx = nodes.findIndex(n => dist(n, worldPos) <= CONFIG.nodeRadius + 5);
+    if (nIdx !== -1) {
+        const nid = nodes[nIdx].id;
+        nodes.splice(nIdx, 1);
+        edges = edges.filter(ed => ed.source !== nid && ed.target !== nid);
+        return true;
+    }
+
+    // 2. Edges
+    // Use screen-space threshold for consistent clicking
+    const screenThreshold = 10;
+    const worldThreshold = screenThreshold / camera.zoom;
+    
+    const edgeIdx = edges.findIndex(e => {
+        const n1 = nodes.find(node => node.id === e.source);
+        const n2 = nodes.find(node => node.id === e.target);
+        if (!n1 || !n2) return false;
+        
+        const A = worldPos.x - n1.x;
+        const B = worldPos.y - n1.y;
+        const C = n2.x - n1.x;
+        const D = n2.y - n1.y;
+
+        const dot = A * C + B * D;
+        const lenSq = C * C + D * D;
+        let param = -1;
+        if (lenSq !== 0) param = dot / lenSq;
+
+        let xx, yy;
+        if (param < 0) { xx = n1.x; yy = n1.y; }
+        else if (param > 1) { xx = n2.x; yy = n2.y; }
+        else { xx = n1.x + param * C; yy = n1.y + param * D; }
+
+        const dx = worldPos.x - xx;
+        const dy = worldPos.y - yy;
+        return (dx * dx + dy * dy) < (worldThreshold * worldThreshold);
+    });
+
+    if (edgeIdx !== -1) {
+        edges.splice(edgeIdx, 1);
+        return true;
+    }
+
+    return false;
+}
+
+/**
  * Physics (Overlap Prevention)
  */
 function updatePhysics() {
@@ -715,14 +766,10 @@ canvas.addEventListener('mousedown', e => {
     }
 
     if (currentMode === MODES.REMOVE) {
-        const n = getNodeAt(world);
-        if (n) {
-            saveState();
-            nodes = nodes.filter(x => x.id !== n.id);
-            edges = edges.filter(ed => ed.source !== n.id && ed.target !== n.id);
-            return;
-        }
-        // Edges remove logic could be added here (distance check)
+        // Save state once at start of stroke
+        saveState();
+        isDragging = true;
+        tryDeleteAt(world);
         return;
     }
 
@@ -800,6 +847,10 @@ canvas.addEventListener('mousemove', e => {
         camera.x -= (mouse.x - dragStart.x) / camera.zoom;
         camera.y -= (mouse.y - dragStart.y) / camera.zoom;
         dragStart = mouse;
+    }
+
+    if (currentMode === MODES.REMOVE && isDragging) {
+        tryDeleteAt(world);
     }
 });
 
