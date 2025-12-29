@@ -1,0 +1,227 @@
+{
+  "nodes": [
+    {
+      "id": 1,
+      "x": -125.44260767824159,
+      "y": 27.104831994475678,
+      "text": ""
+    },
+    {
+      "id": 2,
+      "x": 13.035352290810629,
+      "y": -121.6742996850165,
+      "text": ""
+    },
+    {
+      "id": 3,
+      "x": 82.0297169851163,
+      "y": 72.77455285562392,
+      "text": ""
+    },
+    {
+      "id": 6,
+      "x": 194.8386625392621,
+      "y": -221.5874126571088,
+      "text": "Sample textbox 2"
+    },
+    {
+      "id": 7,
+      "x": 307.7381130785541,
+      "y": -8.982332561253369,
+      "text": ""
+    },
+    {
+      "id": 8,
+      "x": -118.91677051025687,
+      "y": -282.2147751438319,
+      "text": ""
+    },
+    {
+      "id": 9,
+      "x": -296.25583460448746,
+      "y": -122.90440867758602,
+      "text": "Sample textbox"
+    },
+    {
+      "id": 10,
+      "x": -196.72712428365062,
+      "y": 241.153765460661,
+      "text": "Multiline\n\nsample\n\ntextbox"
+    },
+    {
+      "id": 11,
+      "x": 40.11658319151677,
+      "y": 307.91821135864427,
+      "text": ""
+    },
+    {
+      "id": 12,
+      "x": 245.01339833750714,
+      "y": 433.7302362052723,
+      "text": ""
+    },
+    {
+      "id": 13,
+      "x": 441.7362125594378,
+      "y": 369.18366288476926,
+      "text": ""
+    },
+    {
+      "id": 14,
+      "x": 470.38228039558777,
+      "y": 165.04873591164065,
+      "text": ""
+    },
+    {
+      "id": 15,
+      "x": -422.2253949884901,
+      "y": 205.88419325649286,
+      "text": ""
+    },
+    {
+      "id": 16,
+      "x": -475.02277006025486,
+      "y": 12.932179479831738,
+      "text": ""
+    },
+    {
+      "id": 17,
+      "x": 63.69032710137692,
+      "y": -389.4739323984876,
+      "text": "Hello world!"
+    }
+  ],
+  "edges": [
+    {
+      "source": 3,
+      "target": 2,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 2,
+      "target": 1,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 1,
+      "target": 3,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 2,
+      "target": 6,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 6,
+      "target": 7,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 7,
+      "target": 3,
+      "sourceType": "arrow",
+      "targetType": "arrow"
+    },
+    {
+      "source": 10,
+      "target": 11,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 11,
+      "target": 3,
+      "sourceType": "arrow",
+      "targetType": "arrow"
+    },
+    {
+      "source": 1,
+      "target": 10,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 1,
+      "target": 9,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 9,
+      "target": 8,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 8,
+      "target": 2,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 11,
+      "target": 12,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 12,
+      "target": 13,
+      "sourceType": "arrow",
+      "targetType": "none"
+    },
+    {
+      "source": 13,
+      "target": 14,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 14,
+      "target": 7,
+      "sourceType": "arrow",
+      "targetType": "none"
+    },
+    {
+      "source": 10,
+      "target": 15,
+      "sourceType": "none",
+      "targetType": "arrow"
+    },
+    {
+      "source": 15,
+      "target": 16,
+      "sourceType": "arrow",
+      "targetType": "arrow"
+    },
+    {
+      "source": 16,
+      "target": 9,
+      "sourceType": "arrow",
+      "targetType": "none"
+    },
+    {
+      "source": 8,
+      "target": 17,
+      "sourceType": "none",
+      "targetType": "none"
+    },
+    {
+      "source": 17,
+      "target": 6,
+      "sourceType": "none",
+      "targetType": "none"
+    }
+  ],
+  "camera": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.8304702249851288
+  }
+}
